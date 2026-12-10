@@ -130,28 +130,68 @@ Whenever writing, reviewing, or planning tests, load the `testing-guidelines` sk
 
 ## Commit Messages
 
-These specs are for commit messages you draft. I make the actual commits.
-
+* These specs are for commit messages you draft. I make the actual commits.
 * Use the imperative mood. Use "Add" instead of "Added" or "Adds" (e.g., "Add user authentication" instead of "Added user authentication").
-* Structure the commit message as follows:
-
-  ```text
-  <type>(<story_number>): <summary>
-
-  [optional body]
-  ```
-
-* Keep the entire first line, including the `<type>(<story_number>):` prefix, under 50 characters.
 * For the `Co-Authored-By` trailer, refer to Claude as "Claude 🤖" and do not include an email address.
-* If a body is required, wrap lines at 72 characters and use it to explain "why" the change was made rather than "how".
-* `<type>` must be one of these:
-  * `fix`: patches a bug in your codebase (this correlates with PATCH in Semantic Versioning)
-  * `feat`: introduces a new feature to the codebase (this correlates with MINOR in Semantic Versioning)
-  * `build`: modifies the way that the system is built, usually containing instructions for code pipelines or deployments
-  * `chore`: maintenance that changes no production code or behavior (dependency bumps, config, housekeeping)
-  * `docs`: documentation
-  * `style`: reformatting of existing code, including spacing
-  * `refactor`: restructuring existing computer code (changing the internal structure) without changing its external behavior
-  * `perf`: a commit of code designed solely or mostly to improve system performance
-  * `test`: a commit solely or mostly containing additions or changes pertaining to Unit, API, Service, or Integration Tests
-* Breaking changes (correlating with MAJOR in Semantic Versioning) are not a type. Mark them with `!` after the scope, e.g. `feat(US123)!: summary`, or a `BREAKING CHANGE:` footer. This can apply to a commit of any type.
+* All commits to this should follow the [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) specification.
+
+**Format:**
+```
+<type>(<Rally ID>)[!]: <description>
+[optional body]
+[optional footer(s)]
+```
+
+**Default validation pattern** (verify against the active ruleset link above — the live rule takes precedence):
+```
+\A(?:build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test){1}(?:\((?:US\d+|DE\d+|F\d+|NOSTORY)\))?!?:\s
+```
+
+**Allowed types:**
+
+| Type | When to use | Triggers release? |
+|---|---|---|
+| `feat` | A new feature visible to consumers of this service | Minor version bump |
+| `fix` | A bug fix | Patch version bump |
+| `perf` | A performance improvement with no behavior change | Patch version bump |
+| `refactor` | Code restructuring with no functional change | No release |
+| `style` | Formatting, whitespace — no logic change | No release |
+| `docs` | Documentation-only changes | No release |
+| `test` | Adding or correcting tests | No release |
+| `build` | Build system, packaging, or dependency changes | No release |
+| `ci` | CI/CD pipeline changes | No release |
+| `chore` | Maintenance tasks that don't fit elsewhere | No release |
+| `revert` | Reverting a previous commit | Depends on reverted commit |
+
+**Scope must be a Rally work item ID** when present. Allowed forms:
+
+| Pattern | Meaning |
+|---|---|
+| `US12345` | User Story |
+| `DE12345` | Defect |
+| `F12345` | Feature |
+| `NOSTORY` | No Rally backing — use sparingly (typos, dep bumps, CI tweaks) |
+
+Scope is optional per the regex, but TCs strongly prefer a Rally ID on every commit so changes are traceable. Epics (`E#####`) and Tasks (`TA#####`) are not valid scope values — link the parent Story or Feature instead.
+
+**Breaking changes** must be indicated by appending `!` after the scope **or** including a `BREAKING CHANGE:` footer. Either triggers a major version bump and **requires TC + Architecture review** before merge.
+
+**Examples:**
+```
+feat(US1773315): add listings filter by VIN to V2 search
+fix(DE48291): handle null tenant_id in worklist backfill migration
+refactor(F10427): extract retry logic into shared policy
+chore(NOSTORY): bump Serilog from 3.1.1 to 3.1.2
+feat(US1801204)!: rename ListingCreated payload field email to emailAddress
+BREAKING CHANGE: Consumers of the ListingCreated SNS event must update field
+references from email to emailAddress. See ADR-0042.
+```
+
+**PR titles must also follow this format.** When TCs squash-merge, the PR title becomes the commit message on `main` — a non-conforming title produces a non-conforming commit, which breaks release automation downstream.
+
+**Tips:**
+- Use the imperative mood, under 72 characters ("add retry logic," not "added" or "adds")
+- Don't capitalize the first word; don't end with a period
+- Use the body for context that doesn't fit the description — separated by a blank line
+- One logical change per commit; if you need "and" in the description, split it
+- Use `NOSTORY` sparingly — most commits should trace to a Rally item
