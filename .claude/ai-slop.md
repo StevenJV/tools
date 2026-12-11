@@ -51,7 +51,7 @@ A living document of patterns that make it obvious AI wrote something. Reference
 - "The key is:"
 - "What this means:"
 - "Why [X] matters" (just explain it)
-- "Not X, Y" repeated pattern: using this construction 3+ times is a tell (see "The 'Not X, Y' Family at Volume" below)
+- "Not X, Y" repeated pattern: using this construction 3+ times is a tell. The full-sentence forms ("It's not X, it's Y," "This isn't just X, it's Y") are a tell at any count (see "The 'Not X, Y' Family at Volume" below)
 
 ### Filler Words LLMs Love
 - "Delve" (into anything)
@@ -228,6 +228,7 @@ A living document of patterns that make it obvious AI wrote something. Reference
 ## The "Not X, Y" Family at Volume
 - The bare form is already flagged above, but it travels with a whole family that gets counted separately and shouldn't be: "rather than," "instead of," "and not," "as opposed to." Same move, different word
 - Examples from a single document that used it 17 times across three sections: "at technique depth rather than process rollout," "a decision rather than a debate," "a stated allocation rather than an accident," "governed rather than reactive," "reaches the discipline rather than a single team," "sized to reach rather than to a named curriculum"
+- The full-sentence versions belong to the same family: "It's not X, it's Y," "This isn't just X, it's Y," "Not just X, but Y," "It's not about X. It's about Y." They set up a claim nobody made so they can knock it down. State Y directly. Rewrite every instance; the volume threshold does not apply to these
 - Piece-level count, not sentence-level. Every instance defends itself in isolation. At volume it becomes the dominant sentence shape and the whole document reads generated
 - The tell is using contrast to manufacture emphasis where a plain assertion would do. "Governed rather than reactive" is just "governed." "A stated allocation rather than an accident" is just "a stated allocation." Nothing is lost by cutting the second half
 - Keep the two or three where the contrast settles a real question the reader would otherwise ask: "an engineering judgment, not a purchasing one" earns it because it answers who owns the work. Convert everything else
@@ -249,7 +250,7 @@ A living document of patterns that make it obvious AI wrote something. Reference
 - Any word starting with "byte" in prose is now a trigger: "byte-identical," "byte-for-byte," "byte-level," "bytes of" used loosely. "Byte-identical" is the worst offender by a wide margin
 - The tell is reaching for it as a generic intensifier for "identical" or "unchanged" on things that are not bytes: config, prose, behavior, output, a rewritten skill. Nobody compared bytes. It just sounds rigorous
 - Same reflex, different costume: "bit-for-bit," "pixel-identical," "pixel-perfect," "exact copy of." Count them together
-- Test: did anything actually compare bytes (a hash, `cmp`, a checksum, a file diff)? If yes, name the check and what it showed. If no, say "identical," "unchanged," or "the same" 
+- Test: did anything actually compare bytes (a hash, `cmp`, a checksum, a file diff)? If yes, name the check and what it showed. If no, say "identical," "unchanged," or "the same"
 
 ## Content That Restates Its Container
 - Speaker notes that narrate the slide, a summary that restates the section it closes, a comment that restates the line below it, alt text that repeats the caption
